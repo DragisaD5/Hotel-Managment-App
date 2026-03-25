@@ -1,0 +1,240 @@
+@use "sass:color";
+@import 'bootstrap/scss/bootstrap';
+
+
+$bg-color: #F8F9FA; 
+$card-bg: #FFFFFF; 
+$primary: #1A362D; 
+$secondary: #C8A97E;
+$success: #1A362D;
+$danger: #8B2C2C;
+$white: #FFFFFF;
+$text-dark: #1A362D;
+$text-light: #FFFFFF;
+
+
+body {
+  background-color: $bg-color;
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: $text-dark;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand, .font-serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: $primary;
+}
+
+
+.card {
+  border: none;
+  border-radius: 0px; 
+  background-color: $card-bg;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card-hover:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+}
+
+.card-fade-transition {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.skeleton-loader {
+  background: #EEE;
+  background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+  border-radius: 4px;
+  background-size: 200% 100%;
+  animation: 1.5s shine linear infinite;
+  color: transparent !important;
+  border: none !important;
+}
+
+.skeleton-loader * {
+  visibility: hidden;
+}
+
+@keyframes shine {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+.btn {
+  border-radius: 0;
+  padding: 0.85rem 1.75rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary { background-color: $primary; color: $secondary; }
+.btn-primary:hover:not(:disabled) {
+  background-color: color.adjust($primary, $lightness: 5%);
+  color: $secondary !important; 
+}
+
+
+.btn-secondary { background-color: $secondary; color: $primary; }
+.btn-secondary:hover:not(:disabled) {
+  background-color: color.adjust($secondary, $lightness: -5%);
+  color: $primary !important;
+}
+
+
+.btn-outline-primary {
+  background-color: transparent;
+  color: $primary !important;
+  border: 1px solid $primary;
+}
+.btn-outline-primary:hover:not(:disabled) {
+  background-color: $primary;
+  color: $secondary !important;
+}
+
+.btn-outline-secondary {
+  background-color: transparent;
+  color: $secondary !important;
+  border: 1px solid $secondary;
+}
+.btn-outline-secondary:hover:not(:disabled) {
+  background-color: $secondary;
+  color: $primary !important;
+}
+
+.btn-outline-danger {
+  background-color: transparent;
+  color: $danger !important;
+  border: 1px solid $danger;
+}
+.btn-outline-danger:hover:not(:disabled) {
+  background-color: $danger;
+  color: $white !important;
+}
+.btn-danger { background-color: $danger; color: $white !important; }
+.btn-danger:hover:not(:disabled) { background-color: color.adjust($danger, $lightness: -10%); color: $white !important; }
+.btn-success { background-color: $success; color: $secondary !important; }
+.btn-success:hover:not(:disabled) { background-color: color.adjust($success, $lightness: 5%); color: $secondary !important; }
+
+
+a {
+  color: $secondary;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+a:hover {
+  color: color.adjust($secondary, $lightness: -10%);
+}
+
+.navbar {
+  background-color: $primary !important;
+  border-bottom: 2px solid $secondary;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+.navbar a { color: $secondary !important; }
+.navbar a:hover {
+  background-color: rgba(200, 169, 126, 0.1);
+  border-radius: 0px;
+}
+
+
+.status-badge {
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-block;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.status-free { background-color: #7D9D83 !important; color: #1A362D !important; }
+.status-occupied { background-color: #C27D6E !important; color: #FFFFFF !important; }
+.status-cleaning { background-color: #C8A97E !important; color: #1A362D !important; }
+.status-dirty { background-color: #2A2F35 !important; color: #FFFFFF !important; }
+
+
+.vip-badge {
+  background: linear-gradient(135deg, #E6C894 0%, #C8A97E 100%);
+  color: #1A362D;
+  border: 1px solid #B09166;
+  box-shadow: 0 4px 15px rgba(200, 169, 126, 0.4);
+  padding: 0.3rem 1rem;
+}
+
+
+.layout-center-vh { min-height: 85vh; display: flex; justify-content: center; align-items: center; }
+.auth-card-wrapper { max-width: 600px; width: 100%; background: $card-bg; }
+.auth-card-sm { max-width: 500px; }
+.tracking-wide { letter-spacing: 1px; }
+.z-1000 { z-index: 1000; }
+.cursor-pointer { cursor: pointer; }
+.w-80px { width: 80px; }
+.min-vh-100 { min-height: 100vh; }
+.w-250px { width: 250px; }
+.text-gold { color: #C8A97E !important; }
+.bg-gold-light { background-color: rgba(200, 169, 126, 0.1) !important; }
+.text-sm-tracking { font-size: 0.85rem; letter-spacing: 1px; }
+.text-xs-tracking { font-size: 0.75rem; letter-spacing: 1px; }
+.icon-btn { width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50px; }
+
+.bg-primary { background-color: $primary !important; }
+.bg-secondary { background-color: $secondary !important; }
+.text-primary { color: $primary !important; }
+.text-secondary { color: $secondary !important; }
+
+@keyframes pulse-gold {
+  0% { box-shadow: 0 0 0 0 rgba(200, 169, 126, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(200, 169, 126, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 169, 126, 0); }
+}
+.pulse-active {
+  animation: pulse-gold 2s infinite;
+}
+
+.cart-items-container {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 10px;
+  margin-bottom: 15px;
+  border-top: 1px solid #E0E0E0;
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.floating-toast-top-right {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  max-width: 350px;
+}
