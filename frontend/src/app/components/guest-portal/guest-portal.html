@@ -1,0 +1,180 @@
+<div class="container py-5 min-vh-100 position-relative">
+  
+  <div class="row g-5">
+    
+    <!-- Left Column: Concierge & Maintenance Form -->
+    <div class="col-lg-5">
+      <div class="card p-4 p-md-5 border-0 shadow-lg h-100">
+        <div class="text-center mb-5 border-bottom pb-4 border-secondary border-opacity-25">
+          <h2 class="mb-2 text-primary font-serif">Hotel Salzburger-Hof</h2>
+          <p class="text-secondary text-sm-tracking text-uppercase">Concierge & Guest Services</p>
+        </div>
+
+        <div *ngIf="isLoading" class="text-center py-5">
+          <div class="skeleton-loader mx-auto mb-4" style="width: 100px; height: 100px; border-radius: 50%;"></div>
+          <div class="skeleton-loader mx-auto" style="width: 60%; height: 24px;"></div>
+          <div class="skeleton-loader mx-auto mt-2" style="width: 40%; height: 16px;"></div>
+        </div>
+
+        <div *ngIf="submitted && !isLoading" class="alert alert-success text-center mb-4 border-0 shadow-sm" style="background-color: #EAF4F0;">
+          <h5 class="mb-1 text-success fw-bold"><i class="bi bi-check-circle-fill me-2"></i>Request Submitted</h5>
+          <p class="mb-0 text-success">Our team has been notified and will attend to your request shortly. Thank you!</p>
+        </div>
+
+        <form (ngSubmit)="submitComplaint()" #complaintForm="ngForm" *ngIf="!submitted && !isLoading">
+          <h5 class="text-primary font-serif mb-4">Submit a Request</h5>
+          
+          <div class="mb-4">
+            <label for="roomNumber" class="form-label text-secondary fw-bold">Room Number</label>
+            <input type="text" class="form-control form-control-lg bg-light border-0" id="roomNumber" required [(ngModel)]="complaint.roomNumber" name="roomNumber" placeholder="e.g. 101">
+          </div>
+          
+          <div class="mb-4">
+            <label for="category" class="form-label text-secondary fw-bold">Issue Category</label>
+            <select class="form-select form-select-lg bg-light border-0 text-primary rounded-0" id="category" required [(ngModel)]="complaint.category" name="category">
+              <option value="" disabled selected>Select service category...</option>
+              <option value="Spa">Spa & Wellness Requests</option>
+              <option value="RoomService">Room Service & Housekeeping</option>
+              <option value="Plumbing">Plumbing / Bathroom</option>
+              <option value="Electrical">Electrical / Lighting</option>
+              <option value="HVAC">Heating / Air Conditioning</option>
+              <option value="Other">Other Concierge Request</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label for="description" class="form-label text-secondary fw-bold">Description</label>
+            <textarea class="form-control form-control-lg bg-light border-0 text-primary rounded-0" id="description" rows="4" required [(ngModel)]="complaint.description" name="description" placeholder="Please describe your request..."></textarea>
+          </div>
+
+          <!-- Interactive Order Summary before Submit -->
+          <div class="mt-4 mb-4 p-4 bg-white border border-secondary border-opacity-25 rounded-3 shadow-sm card-fade-transition" *ngIf="cart.length > 0">
+            <h5 class="text-primary font-serif mb-3">Order Summary</h5>
+            
+            <div class="cart-items-container">
+              <ul class="list-group list-group-flush border-0">
+                <li class="list-group-item d-flex justify-content-between align-items-center px-0 bg-transparent border-secondary border-opacity-10 py-2" *ngFor="let item of cart">
+                  <div class="d-flex flex-column">
+                    <span class="fw-bold text-primary">{{ item.title }}</span>
+                    <span class="text-secondary small">{{ item.price | currency:'EUR' }}</span>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-link text-danger text-decoration-none fw-bold p-0" (click)="removeFromCart(item)">
+                    <i class="bi bi-x-circle-fill me-1"></i> Remove
+                  </button>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center border-top border-secondary border-opacity-25 pt-3 mt-1">
+              <span class="fw-bold fs-5 text-primary">Total Price</span>
+              <span class="fw-bold fs-4 text-gold">{{ cartTotal | currency:'EUR' }}</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-outline-primary btn-lg w-100 shadow-sm" [disabled]="!complaintForm.form.valid">Submit Request</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Column: E-Commerce Premium Offers -->
+    <div class="col-lg-7">
+      <div class="d-flex justify-content-between align-items-end mb-4 pt-3 pt-lg-0">
+        <div>
+          <h2 class="font-serif text-primary mb-1">Premium Experiences</h2>
+          <p class="text-secondary mb-0">Elevate your stay with our exclusive offers.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6" *ngFor="let offer of offers">
+          <div class="card h-100 border-0 card-hover p-4 d-flex flex-column text-center">
+            <i class="bi {{ offer.icon }} display-4 text-gold mb-3"></i>
+            <h5 class="font-serif text-primary mb-2">{{ offer.title }}</h5>
+            <p class="text-secondary small mb-4 flex-grow-1">{{ offer.description }}</p>
+            
+            <div class="mt-auto">
+              <!-- ACADEMIC DEMO: Angular currency pipe -->
+              <h4 class="text-primary mb-4 fw-bold">{{ offer.price | currency:'EUR' }}</h4>
+              <button class="btn w-100" 
+                      [ngClass]="isInCart(offer) ? 'btn-success' : 'btn-primary'"
+                      [disabled]="isInCart(offer)" 
+                      (click)="addToCart(offer)">
+                {{ isInCart(offer) ? 'ADDED ✓' : 'Add to Request' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cart Summary / Toast -->
+  <div class="floating-toast-top-right card-fade-transition" *ngIf="cart.length > 0 && !isCheckoutModalOpen">
+    <div class="card border-0 shadow-lg bg-primary text-white p-3 flex-row justify-content-between align-items-center rounded-3">
+      <div>
+        <h5 class="mb-0 text-gold font-serif">Cart ({{ cart.length }})</h5>
+        <span class="small text-white opacity-75">Total: {{ cartTotal | currency:'EUR' }}</span>
+      </div>
+      <button class="btn btn-secondary px-3 ms-3 fw-bold btn-sm" (click)="openCheckout()">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal Overlay -->
+  <div class="position-fixed top-0 start-0 w-100 h-100 z-1000 d-flex justify-content-center align-items-center" style="background: rgba(26, 54, 45, 0.75);" *ngIf="isCheckoutModalOpen">
+    <div class="card p-4 p-md-5 border-0 shadow-lg auth-card-sm position-relative w-100 mx-3">
+      
+      <!-- Close Button -->
+      <button class="btn-close position-absolute top-0 end-0 m-4" (click)="closeCheckout()" [disabled]="isCheckingOut || purchaseSuccess"></button>
+
+      <!-- Cart Review & Checkout Form -->
+      <div *ngIf="!purchaseSuccess">
+        <h3 class="font-serif text-primary mb-4 text-center">Confirm Request</h3>
+        
+        <ul class="list-group list-group-flush mb-4 border-bottom border-secondary border-opacity-25 pb-3">
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0 bg-transparent border-0" *ngFor="let item of cart">
+            <div>
+              <span class="fw-bold text-primary">{{ item.title }}</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="text-secondary">{{ item.price | currency:'EUR' }}</span>
+              <button class="btn btn-sm btn-link text-danger p-0 text-decoration-none" (click)="removeFromCart(item)" [disabled]="isCheckingOut">
+                <i class="bi bi-x-circle-fill"></i>
+              </button>
+            </div>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0 bg-transparent border-0 mt-3 pt-3 border-top border-secondary border-opacity-25">
+            <span class="fw-bold fs-5 text-primary font-serif">Total Due</span>
+            <span class="fw-bold fs-4 text-gold">{{ cartTotal | currency:'EUR' }}</span>
+          </li>
+        </ul>
+
+        <div class="row g-3 mb-4">
+          <div class="col-4">
+            <label class="form-label text-secondary fw-bold small text-uppercase">Room</label>
+            <input type="text" class="form-control form-control-lg bg-light border-0 text-primary" [(ngModel)]="checkoutData.roomNumber" [disabled]="isCheckingOut" placeholder="101">
+          </div>
+          <div class="col-8">
+            <label class="form-label text-secondary fw-bold small text-uppercase">Guest Name</label>
+            <input type="text" class="form-control form-control-lg bg-light border-0 text-primary" [(ngModel)]="checkoutData.guestName" [disabled]="isCheckingOut" placeholder="Last Name">
+          </div>
+        </div>
+
+        <button class="btn btn-primary w-100 btn-lg shadow-sm" 
+                [disabled]="!checkoutData.roomNumber || !checkoutData.guestName || cart.length === 0 || isCheckingOut"
+                [ngClass]="{'skeleton-loader': isCheckingOut}"
+                (click)="processCheckout()">
+          <span *ngIf="!isCheckingOut">Charge to My Room</span>
+        </button>
+      </div>
+
+      <!-- Mock Async Success Message -->
+      <div *ngIf="purchaseSuccess" class="text-center py-4 card-fade-transition">
+        <i class="bi bi-check-circle-fill text-gold display-1 mb-4 d-block"></i>
+        <h2 class="font-serif text-primary mb-3">Purchase Successful</h2>
+        <p class="text-secondary mb-0">Your premium requests have been charged to your room. Our concierge will be with you shortly to fulfill your request.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
