@@ -1,0 +1,66 @@
+<div class="container layout-center-vh">
+  <div class="card p-5 text-center auth-card-wrapper auth-card-sm">
+    <h2 class="mb-4 fw-bold">Hotel Manager App Staff Portal</h2>
+    
+    
+    <div *ngIf="!selectedRole">
+      <p class="text-secondary mb-4">Please select your staff role to sign in</p>
+      
+      <div class="row g-3">
+        <div class="col-6">
+          <button class="btn btn-outline-primary w-100 py-3 d-flex flex-column align-items-center" (click)="selectRole('admin')">
+            <i class="bi bi-shield-lock fs-3 mb-2"></i>
+            <span>Admin</span>
+          </button>
+        </div>
+        <div class="col-6">
+          <button class="btn btn-outline-primary w-100 py-3 d-flex flex-column align-items-center" (click)="selectRole('receptionist')">
+            <i class="bi bi-person-badge fs-3 mb-2"></i>
+            <span>Receptionist</span>
+          </button>
+        </div>
+        <div class="col-6">
+          <button class="btn btn-outline-primary w-100 py-3 d-flex flex-column align-items-center" (click)="selectRole('housekeeping')">
+            <i class="bi bi-stars fs-3 mb-2"></i>
+            <span>Housekeeping</span>
+          </button>
+        </div>
+        <div class="col-6">
+          <button class="btn btn-outline-primary w-100 py-3 d-flex flex-column align-items-center" (click)="selectRole('maintenance')">
+            <i class="bi bi-tools fs-3 mb-2"></i>
+            <span>Maintenance</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div *ngIf="selectedRole" class="text-start">
+      <button class="btn btn-link text-secondary p-0 mb-4 text-decoration-none" (click)="cancelLogin()" [disabled]="isLoading">
+        <i class="bi bi-arrow-left me-1"></i> Back to roles
+      </button>
+
+      <p class="text-secondary mb-4">Signing in as <strong class="text-primary text-capitalize">{{ selectedRole }}</strong></p>
+      
+      <div class="mb-4">
+        <label for="email" class="form-label text-secondary fw-bold">Email Address</label>
+        
+        <input type="email" class="form-control form-control-lg bg-light border-0 text-primary" id="email" [(ngModel)]="email" placeholder="staff@lalpaga.com">
+      </div>
+
+      <div class="mb-5">
+        <label for="password" class="form-label text-secondary fw-bold">Password</label>
+        
+        <input type="password" class="form-control form-control-lg bg-light border-0 text-primary" id="password" [(ngModel)]="password" placeholder="••••••••">
+      </div>
+
+      <button class="btn btn-primary w-100 btn-lg fw-bold d-flex align-items-center justify-content-center gap-2" 
+              (click)="login()" 
+              [disabled]="!email || !password || isLoading"
+              [ngClass]="{'skeleton-loader': isLoading}">
+        <span *ngIf="!isLoading">Sign In</span>
+      </button>
+    </div>
+
+  </div>
+</div>
