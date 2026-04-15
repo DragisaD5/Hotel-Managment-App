@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
+  <div class="container-fluid">
+    
+    <a class="navbar-brand fw-bold text-white" routerLink="/">Hotel Manager App</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/" routerLinkActive="fw-bold" [routerLinkActiveOptions]="{exact: true}">Guest Portal</a>
+        </li>
+        
+        <li class="nav-item" *ngIf="currentRole === 'admin'">
+          <a class="nav-link text-white" routerLink="/admin" routerLinkActive="fw-bold">Admin</a>
+        </li>
+        <li class="nav-item" *ngIf="currentRole === 'receptionist' || currentRole === 'admin'">
+          <a class="nav-link text-white" routerLink="/receptionist" routerLinkActive="fw-bold">Receptionist</a>
+        </li>
+        <li class="nav-item" *ngIf="currentRole === 'housekeeping' || currentRole === 'admin'">
+          <a class="nav-link text-white" routerLink="/housekeeping" routerLinkActive="fw-bold">Housekeeping</a>
+        </li>
+        <li class="nav-item" *ngIf="currentRole === 'maintenance' || currentRole === 'admin'">
+          <a class="nav-link text-white" routerLink="/maintenance" routerLinkActive="fw-bold">Maintenance</a>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center">
+        
+        <span class="text-white me-3" *ngIf="currentRole">Role: <strong>{{ currentRole | uppercase }}</strong></span>
+        
+        <button *ngIf="!currentRole" class="btn btn-outline-light btn-sm fw-bold" routerLink="/login">Login</button>
+        <button *ngIf="currentRole" class="btn btn-outline-light btn-sm fw-bold" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
