@@ -1,0 +1,119 @@
+<div class="d-flex min-vh-100">
+  
+  <div class="bg-primary text-white p-4 w-250px">
+    <h4 class="mb-5 font-serif text-gold">Salzburger-Hof Admin</h4>
+    
+    <ul class="nav flex-column gap-3">
+      <li class="nav-item">
+        <a class="nav-link text-white d-flex align-items-center gap-2 p-2 rounded bg-gold-light" href="javascript:void(0)">
+          <i class="bi bi-people"></i> Staff Directory
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-secondary d-flex align-items-center gap-2 p-2" href="javascript:void(0)">
+          <i class="bi bi-graph-up"></i> Financial Reports
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-secondary d-flex align-items-center gap-2 p-2" href="javascript:void(0)">
+          <i class="bi bi-gear"></i> System Settings
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  
+  <div class="flex-grow-1 p-5 bg-white">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+      <div>
+        <h2 class="mb-1 text-primary">Staff Directory</h2>
+        <p class="text-secondary mb-0">Manage hotel employees and roles</p>
+      </div>
+      <button class="btn btn-primary shadow-sm" (click)="toggleAddEmployee()" [disabled]="isLoading">
+        <i class="bi" [ngClass]="isAddingEmployee ? 'bi-x-lg' : 'bi-plus-lg'"></i> 
+        {{ isAddingEmployee ? 'Cancel' : 'Add Employee' }}
+      </button>
+    </div>
+
+    
+    
+    <div *ngIf="isAddingEmployee" class="card p-4 border-primary border-2 mb-4 card-fade-transition shadow-sm">
+      <h5 class="mb-3 text-primary fw-bold">Register New Staff Member</h5>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label text-secondary fw-bold">Full Name</label>
+          <input type="text" class="form-control rounded-0 border-secondary" [(ngModel)]="newEmployee.name" placeholder="e.g. Hans Zimmer">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label text-secondary fw-bold">Department</label>
+          <select class="form-select rounded-0 border-secondary" [(ngModel)]="newEmployee.department">
+            <option value="Management">Management</option>
+            <option value="Front Desk">Front Desk</option>
+            <option value="Facilities">Facilities</option>
+            <option value="Housekeeping">Housekeeping</option>
+            <option value="Spa">Spa & Wellness</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label text-secondary fw-bold">Role Title</label>
+          <input type="text" class="form-control rounded-0 border-secondary" [(ngModel)]="newEmployee.role" placeholder="e.g. Massage Therapist">
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-primary w-100 fw-bold d-flex align-items-center justify-content-center gap-2" 
+                  (click)="addEmployee()" 
+                  [disabled]="!newEmployee.name || !newEmployee.department || !newEmployee.role || isLoading"
+                  [ngClass]="{'skeleton-loader': isLoading}">
+            <span *ngIf="!isLoading">Save Employee</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div *ngIf="isLoading && !isAddingEmployee" class="d-flex flex-column gap-3 py-4">
+      <div class="skeleton-loader w-100" style="height: 60px;"></div>
+      <div class="skeleton-loader w-100" style="height: 60px;"></div>
+      <div class="skeleton-loader w-100" style="height: 60px;"></div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="card border-0 shadow-sm" *ngIf="!(isLoading && !isAddingEmployee)">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light border-bottom border-2 border-secondary">
+          <tr>
+            <th scope="col" class="text-uppercase text-sm-tracking">ID</th>
+            <th scope="col" class="text-uppercase text-sm-tracking">Name</th>
+            <th scope="col" class="text-uppercase text-sm-tracking">Role</th>
+            <th scope="col" class="text-uppercase text-sm-tracking">Department</th>
+            <th scope="col" class="text-uppercase text-sm-tracking">Status</th>
+            <th scope="col" class="text-end text-uppercase text-sm-tracking">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr *ngFor="let emp of employees">
+            <td class="fw-bold text-secondary">{{ emp.id }}</td>
+            <td class="fw-bold">{{ emp.name }}</td>
+            <td>{{ emp.role }}</td>
+            <td>{{ emp.department }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="emp.status === 'Active' ? 'bg-success text-secondary' : 'bg-secondary text-primary'">
+                {{ emp.status }}
+              </span>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-secondary me-2 rounded-circle icon-btn" [disabled]="isLoading">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger rounded-circle icon-btn" (click)="deleteEmployee(emp.id)" [disabled]="isLoading">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</div>
