@@ -1,0 +1,70 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+      <h2 class="mb-1">Maintenance & Concierge</h2>
+      <p class="text-secondary mb-0">Active Guest Requests & Facilities Issues</p>
+    </div>
+    <div *ngIf="isLoading" class="d-flex gap-2">
+      <div class="skeleton-loader" style="width: 20px; height: 20px; border-radius: 50%;"></div>
+      <div class="skeleton-loader" style="width: 60px; height: 20px;"></div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column gap-4">
+    <div class="card border-0 shadow-sm rounded-0 p-5 text-center text-secondary card-fade-transition" *ngIf="tickets.length === 0">
+      <i class="bi bi-inbox fs-1 mb-3 d-block"></i>
+      <h4 class="font-serif">No active requests</h4>
+    </div>
+    
+    <div class="card border-0 shadow-sm rounded-0 card-hover" *ngFor="let ticket of tickets" [ngClass]="{'opacity-75': ticket.status === 'Resolved'}">
+      <!-- Compact Row View -->
+      <div class="card-body p-4 cursor-pointer d-flex justify-content-between align-items-center" (click)="toggleExpand(ticket)">
+        <div class="d-flex align-items-center gap-4">
+          <div class="text-center w-80px">
+            <h3 class="mb-0 fw-bold text-primary">{{ ticket.room }}</h3>
+            <small class="text-secondary text-uppercase tracking-wide">Room</small>
+          </div>
+          
+          <div>
+            <span class="status-badge mb-2" 
+                  [ngClass]="{'bg-danger text-white': ticket.status === 'Open', 'bg-secondary text-primary': ticket.status === 'In Progress', 'bg-success text-secondary': ticket.status === 'Resolved'}">
+              {{ ticket.status | uppercase }}
+            </span>
+            <h5 class="mb-1 fw-bold text-primary">{{ ticket.category }}</h5>
+            <small class="text-secondary">Submitted: {{ ticket.createdAt | date:'medium' }}</small>
+          </div>
+        </div>
+        
+        <div>
+          <i class="bi fs-4 text-secondary" [ngClass]="ticket.isExpanded ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+        </div>
+      </div>
+      
+      <!-- Expanded Details View -->
+      <div class="card-body p-4 bg-white border-top border-secondary border-opacity-10 card-fade-transition" *ngIf="ticket.isExpanded">
+        <div class="mb-4">
+          <h6 class="text-secondary text-uppercase fw-bold mb-2 tracking-wide">Issue Description</h6>
+          <p class="mb-0 fs-5 text-dark">{{ ticket.issue }}</p>
+        </div>
+        
+        <div class="d-flex gap-3">
+          <button class="btn btn-primary px-5" 
+                  *ngIf="ticket.status === 'Open'" 
+                  (click)="claimTask(ticket)" 
+                  [disabled]="isLoading"
+                  [ngClass]="{'skeleton-loader': isLoading}">
+            <span *ngIf="!isLoading">Claim Task</span>
+          </button>
+                  
+          <button class="btn btn-success px-5" 
+                  *ngIf="ticket.status === 'In Progress'" 
+                  (click)="markResolved(ticket)" 
+                  [disabled]="isLoading"
+                  [ngClass]="{'skeleton-loader': isLoading}">
+            <span *ngIf="!isLoading">Mark Resolved</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
